@@ -1,8 +1,182 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROJECT LINGUA — Kleber Digital Future Systems Lab</title><style>:root{--c:#22c55e}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:#070812;color:#f4f4ff}header{padding:48px 6vw;background:radial-gradient(circle at 20% 0,var(--c),transparent 45%)}h1{font-size:clamp(36px,7vw,76px);margin:8px 0;letter-spacing:-2px}.tag{color:var(--c);font-weight:800;letter-spacing:3px}main{padding:24px 6vw 60px;display:grid;gap:18px}.card{background:#12122b;border:1px solid #2a2a55;border-radius:20px;padding:22px}button{background:var(--c);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;font-size:16px}.out{white-space:pre-wrap;background:#05050f;border-radius:14px;padding:16px;min-height:120px;line-height:1.6}.bar{height:12px;background:#222244;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);transition:width .5s}input,select{padding:12px;border-radius:12px;border:1px solid #333366;background:#0b0b20;color:#fff;width:100%;margin:8px 0}</style></head>
-<body><header><div class="tag">KLEBER DIGITAL • FUTURE SYSTEMS LAB • 2027</div><h1>🌐 PROJECT LINGUA</h1><h2>O fim das barreiras entre idiomas</h2><p>Conversa multilíngue natural em tempo real, com transcrição sincronizada e glossário.</p></header>
-<main><section class="card"><h3>▶ Demonstração ao vivo (dados fictícios)</h3><div class="bar"><i id="bar"></i></div><p><button onclick="run()">Executar demonstração</button></p><div class="out" id="out">Clique para ver PROJECT LINGUA trabalhando.</div></section>
-<section class="card"><h3>Quem pagaria por isso?</h3><p>Empresas internacionais, eventos, turismo e educação.</p><h3>Por que é tecnologia de 2027?</h3><p>Agentes de IA, automação inteligente, dados em tempo real e experiência que se adapta — não um site comum, um sistema vivo.</p></section></main>
-<script>
-const steps=["Inicializando núcleo de IA…","Lendo contexto e sinais em tempo real…","Agentes especializados colaborando…","Executando ação com segurança e registro…","✅ Concluído: resultado gerado, auditável e pronto para decisão humana."];
-function run(){let i=0;const o=document.getElementById('out'),b=document.getElementById('bar');o.textContent='';const t=setInterval(()=>{o.textContent+=steps[i]+'\n';b.style.width=((i+1)/steps.length*100)+'%';i++;if(i>=steps.length)clearInterval(t)},550)}
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BIFURCA — laboratório bitemporal para simular correções históricas e medir impacto em relatórios e decisões.">
+  <title>BIFURCA — Correções Históricas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">PROJECT 2027 · 04 / 10</p>
+      <h1>BIFURCA</h1>
+      <p class="subtitle">Laboratório de Simulação de Correções Históricas</p>
+      <p class="lead">
+        E se um dado antigo estava errado? O BIFURCA mantém a linha do tempo original intacta,
+        aplica correções retroativas em outra linha e mostra exatamente quais totais, médias,
+        relatórios e decisões mudam — evento por evento.
+      </p>
+      <div class="badges" aria-label="Características">
+        <span>Event sourcing</span>
+        <span>Modelo bitemporal</span>
+        <span>Replay determinístico</span>
+        <span>Sem API paga</span>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Como funciona">
+      <h2>Duas datas, duas verdades</h2>
+      <div class="time-row">
+        <strong>Data do fato</strong>
+        <span>quando aconteceu</span>
+      </div>
+      <div class="fork" aria-hidden="true"><span></span><span></span></div>
+      <div class="time-row">
+        <strong>Data de registro</strong>
+        <span>quando o sistema soube</span>
+      </div>
+      <p>Corrigir não apaga o passado: cria uma bifurcação auditável.</p>
+    </aside>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-labelledby="controls-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Experimento</p>
+          <h2 id="controls-title">Monte a bifurcação</h2>
+        </div>
+        <div class="actions">
+          <button id="analyzeBtn" class="primary" type="button">Comparar linhas do tempo</button>
+          <button id="exportBtn" type="button">Exportar relatório JSON</button>
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <label>
+          Exemplo
+          <select id="exampleSelect">
+            <option value="delivery">Loja / delivery — pedidos corrigidos</option>
+            <option value="payroll">Folha e estoque — horas e entradas</option>
+          </select>
+        </label>
+        <label>
+          Período inicial
+          <input id="fromInput" type="date">
+        </label>
+        <label>
+          Período final
+          <input id="toInput" type="date">
+        </label>
+        <label>
+          Entidade
+          <select id="entitySelect"><option value="">Todas</option></select>
+        </label>
+        <label>
+          Meta de total (R$)
+          <input id="goalInput" type="number" min="0" step="0.01">
+        </label>
+        <label>
+          Média mínima (R$)
+          <input id="averageInput" type="number" min="0" step="0.01">
+        </label>
+      </div>
+
+      <div class="import-row">
+        <label class="file-label">
+          Importar eventos JSON/CSV
+          <input id="fileInput" type="file" accept=".json,.csv,text/csv,application/json">
+        </label>
+        <p>CSV aceita <code>;</code> ou <code>,</code>, cabeçalhos em português e valor como <code>1.234,56</code>. Nada sai do navegador.</p>
+      </div>
+
+      <div class="editors">
+        <label>
+          Eventos originais (JSON editável)
+          <textarea id="eventsInput" spellcheck="false" aria-describedby="eventsHelp"></textarea>
+          <small id="eventsHelp">Campos: id, entity, type, factDate, recordedAt, value, quantity, status, description.</small>
+        </label>
+        <label>
+          Correções retroativas (JSON editável)
+          <textarea id="correctionsInput" spellcheck="false" aria-describedby="correctionsHelp"></textarea>
+          <small id="correctionsHelp">Cada correção aponta para targetId e traz patch com os campos corrigidos. O original nunca é apagado.</small>
+        </label>
+      </div>
+
+      <div id="errorBox" class="error" role="alert" hidden></div>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Resultado</p>
+          <h2 id="summary-title">Original × corrigido</h2>
+        </div>
+        <p id="resultMeta" class="muted"></p>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="split">
+        <div>
+          <h3>Decisões afetadas</h3>
+          <div id="decisionList" class="stack"></div>
+        </div>
+        <div>
+          <h3>Leitura rápida</h3>
+          <div id="insightBox" class="insight"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="reports-title">
+      <p class="eyebrow">Relatórios recalculados</p>
+      <h2 id="reports-title">Onde o impacto aparece</h2>
+      <div class="report-grid">
+        <div>
+          <h3>Por entidade</h3>
+          <div id="entityReport" class="table-wrap"></div>
+        </div>
+        <div>
+          <h3>Por tipo</h3>
+          <div id="typeReport" class="table-wrap"></div>
+        </div>
+        <div>
+          <h3>Por mês do fato</h3>
+          <div id="monthReport" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="trail-title">
+      <p class="eyebrow">Auditoria</p>
+      <h2 id="trail-title">Trilha de impacto, correção por correção</h2>
+      <div id="impactTrail" class="trail"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="timeline-title">
+      <p class="eyebrow">Eventos</p>
+      <h2 id="timeline-title">Linha do tempo comparada</h2>
+      <div id="timelineTable" class="table-wrap"></div>
+    </section>
+
+    <section class="panel honesty" aria-labelledby="honesty-title">
+      <p class="eyebrow">Sem fingimento</p>
+      <h2 id="honesty-title">O que ele faz — e o que não promete</h2>
+      <div class="honesty-grid">
+        <p><strong>Faz:</strong> replay determinístico de eventos, correções bitemporais, comparação original × corrigido, relatórios e decisões por regras simples, com trilha de impacto.</p>
+        <p><strong>Não promete:</strong> descobrir sozinho qual dado é o verdadeiro, substituir um banco temporal empresarial ou certificar novidade absoluta. XTDB e Temporal já tratam histórico/replay; a proposta aqui é o laboratório de impacto da correção.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BIFURCA · projeto local de portfólio · dados de exemplo fictícios · nenhum dado real é enviado para servidor.</p>
+  </footer>
+
+  <script src="src/engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

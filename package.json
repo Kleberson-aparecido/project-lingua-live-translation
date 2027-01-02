@@ -1,0 +1,1 @@
+{"description":"BIFURCA — Laboratório de Simulação de Correções Históricas: event sourcing bitemporal para comparar a linha do tempo original com a corrigida e medir impacto em relatórios e decisões.","name":"bifurca","private":true,"scripts":{"test":"node --test tests/engine.test.js"},"version":"1.0.0"}
